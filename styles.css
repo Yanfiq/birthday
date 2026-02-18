@@ -1,0 +1,164 @@
+:root {
+    --bg-color: #204051;
+    /* Dark Teal */
+    --card-bg: #3b6978;
+    /* Lighter Teal */
+    --text-color: #f2e8c4;
+    /* Cream/Yellow ish */
+    --accent-color: #cae8d5;
+    /* Pale Mint */
+    --btn-color: #84a9ac;
+    --btn-hover: #e4e3e3;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Patrick Hand', cursive;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent-color);
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2);
+    animation: float 3s ease-in-out infinite;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 4px solid var(--accent-color);
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.image-container {
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 10px;
+    transform: rotate(2deg);
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.birthday-image {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    display: block;
+}
+
+.message {
+    font-size: 1.5rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.celebrate-btn {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: none;
+    padding: 15px 30px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.2);
+}
+
+.celebrate-btn:hover {
+    background-color: var(--btn-hover);
+    color: var(--bg-color);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+.celebrate-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(-2deg);
+    }
+
+    100% {
+        transform: translateY(0px) rotate(-2deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .card {
+        padding: 1.5rem;
+    }
+
+    .message {
+        font-size: 1.2rem;
+    }
+}
+
+.hidden {
+    display: none;
+}
+
+.video-container {
+    margin-top: 20px;
+    width: 100%;
+    position: relative;
+    padding-bottom: 56.25%;
+    /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    display: none;
+    /* Hidden initially until clicked */
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.video-container.visible {
+    display: block;
+}
